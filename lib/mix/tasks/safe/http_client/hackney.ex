@@ -25,11 +25,10 @@ defmodule Safe.HttpClient.Hackney do
     ]
 
     case :hackney.request(:get, url, [], "", opts) do
-      {:ok, 200, _headers, ref} ->
-        :hackney.body(ref)
+      {:ok, 200, _headers, body} ->
+        {:ok, body}
 
-      {:ok, code, _headers, ref} ->
-        :hackney.skip_body(ref)
+      {:ok, code, _headers, _body} ->
         {:error, {:http_error, code}}
 
       {:error, reason} ->

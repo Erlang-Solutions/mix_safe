@@ -39,7 +39,7 @@ defmodule MixSafe.MixProject do
 
   defp deps do
     [
-      {:hackney, "~> 1.20"},
+      {:hackney, "~> 4.12"},
       {:certifi, "~> 2.0"},
       {:jason, "~> 1.4"},
       {:ex_doc, "~> 0.31", only: :dev, runtime: false},
