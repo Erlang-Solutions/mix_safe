@@ -5,8 +5,6 @@ defmodule Safe.Config do
   Generates `.safe/config.json` for the SAFE scanner.
   """
 
-  require Logger
-
   @config_version "1.1"
   @config_dir ".safe"
   @config_file "config.json"
