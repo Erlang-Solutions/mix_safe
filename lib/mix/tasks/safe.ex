@@ -48,6 +48,13 @@ defmodule Mix.Tasks.Safe do
     setup_file_logger(project_dir)
     Logger.debug("project_dir=#{project_dir}")
 
+    case Safe.OtpVersion.check() do
+      :ok -> dispatch(args, project_dir)
+      {:error, reason} -> handle_error(reason)
+    end
+  end
+
+  defp dispatch(args, project_dir) do
     case args do
       ["sca" | sca_args] -> handle_sca(project_dir, sca_args)
       ["fingerprint" | _] -> handle_fingerprint(project_dir)
@@ -286,6 +293,21 @@ defmodule Mix.Tasks.Safe do
 
   defp handle_error({:download_failed, url, reason}) do
     error_and_exit("Failed to download SAFE from #{url}: #{inspect(reason)}", 1)
+  end
+
+  defp handle_error({:unsupported_otp, release, minimum}) do
+    error_and_exit(
+      "mix_safe requires Erlang/OTP #{minimum} or later (running OTP #{release}).",
+      1
+    )
+  end
+
+  defp handle_error(:no_ca_certificates) do
+    error_and_exit(
+      "Could not load the operating system's trusted CA certificates. " <>
+        "Install them (e.g. the ca-certificates package) and try again.",
+      1
+    )
   end
 
   defp handle_error({:http_error, 404}) do
