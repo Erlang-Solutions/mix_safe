@@ -288,6 +288,14 @@ defmodule Mix.Tasks.Safe do
     error_and_exit("Failed to download SAFE from #{url}: #{inspect(reason)}", 1)
   end
 
+  defp handle_error(:no_ca_certificates) do
+    error_and_exit(
+      "Could not load the operating system's trusted CA certificates. " <>
+        "Install them (e.g. the ca-certificates package) and try again.",
+      1
+    )
+  end
+
   defp handle_error({:http_error, 404}) do
     error_and_exit("SAFE version not found. Check version and try again.", 1)
   end

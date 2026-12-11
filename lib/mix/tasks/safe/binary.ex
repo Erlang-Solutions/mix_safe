@@ -187,6 +187,7 @@ defmodule Safe.Binary do
       end
     else
       {:error, {:http_error, 404}} -> {:error, {:http_error, 404}}
+      {:error, :no_ca_certificates} -> {:error, :no_ca_certificates}
       {:error, reason} -> {:error, {:download_failed, url, reason}}
     end
   end

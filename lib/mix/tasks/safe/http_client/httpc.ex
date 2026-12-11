@@ -10,12 +10,26 @@ defmodule Safe.HttpClient.Httpc do
 
   @impl true
   def get(url) do
+    with {:ok, cacerts} <- load_cacerts() do
+      request(url, cacerts)
+    end
+  end
+
+  # Trust the operating system's CA store (OTP 25+). It fails when the store
+  # is missing, e.g. a minimal container without the ca-certificates package.
+  defp load_cacerts do
+    {:ok, :public_key.cacerts_get()}
+  rescue
+    _ -> {:error, :no_ca_certificates}
+  end
+
+  defp request(url, cacerts) do
     uri = URI.parse(url)
     host = to_charlist(uri.host)
 
     ssl_options = [
       verify: :verify_peer,
-      cacerts: :certifi.cacerts(),
+      cacerts: cacerts,
       depth: 3,
       server_name_indication: host,
       customize_hostname_check: [
