@@ -24,7 +24,7 @@ defmodule MixSafe.MixProject do
 
   def application do
     [
-      extra_applications: [:logger, :crypto]
+      extra_applications: [:logger, :crypto, :inets, :ssl]
     ]
   end
 
@@ -39,7 +39,6 @@ defmodule MixSafe.MixProject do
 
   defp deps do
     [
-      {:hackney, "~> 4.12"},
       {:certifi, "~> 2.0"},
       {:jason, "~> 1.4"},
       {:ex_doc, "~> 0.31", only: :dev, runtime: false},

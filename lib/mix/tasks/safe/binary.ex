@@ -83,7 +83,8 @@ defmodule Safe.Binary do
   `safe.lock`.
   """
   def ensure_binary_available(project_dir) do
-    Application.ensure_all_started(:hackney)
+    Application.ensure_all_started(:inets)
+    Application.ensure_all_started(:ssl)
     bin_path = binary_path(project_dir)
 
     case verify_cached_binary(bin_path) do
@@ -254,6 +255,6 @@ defmodule Safe.Binary do
   end
 
   defp http_client do
-    Application.get_env(:mix_safe, :http_client, Safe.HttpClient.Hackney)
+    Application.get_env(:mix_safe, :http_client, Safe.HttpClient.Httpc)
   end
 end
