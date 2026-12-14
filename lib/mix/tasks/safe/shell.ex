@@ -81,6 +81,6 @@ defmodule Safe.Shell do
   end
 
   defp cmd_module do
-    Application.get_env(:mix_safe, :cmd, Safe.Cmd.System)
+    Application.get_env(:mix_safe, :cmd, Safe.Cmd.Native)
   end
 end

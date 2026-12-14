@@ -1,4 +1,4 @@
-defmodule Safe.Cmd.System do
+defmodule Safe.Cmd.Native do
   @moduledoc false
   @behaviour Safe.Cmd
 
