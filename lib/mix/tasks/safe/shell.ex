@@ -45,7 +45,7 @@ defmodule Safe.Shell do
     Logger.debug("Running: #{binary_path} sca #{Enum.join(extra_args, " ")} in #{project_dir}")
 
     {_output, exit_code} =
-      Safe.Utilities.System.cmd(
+      cmd_module().cmd(
         binary_path,
         ["sca" | extra_args],
         cd: project_dir,
@@ -66,7 +66,7 @@ defmodule Safe.Shell do
     Logger.debug("Running: #{binary_path} #{subcommand} in #{dir}")
 
     {_output, exit_code} =
-      Safe.Utilities.System.cmd(
+      cmd_module().cmd(
         binary_path,
         [subcommand] ++ config_args ++ ["--project-root", project_dir],
         cd: dir,
@@ -78,5 +78,9 @@ defmodule Safe.Shell do
       0 -> :ok
       code -> {:error, {subcommand, code}}
     end
+  end
+
+  defp cmd_module do
+    Application.get_env(:mix_safe, :cmd, Safe.Cmd.System)
   end
 end

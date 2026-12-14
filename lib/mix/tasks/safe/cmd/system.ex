@@ -1,6 +1,8 @@
-defmodule Safe.Utilities.System do
+defmodule Safe.Cmd.System do
   @moduledoc false
-  # Extracted so tests can mock this call.
+  @behaviour Safe.Cmd
+
+  @impl true
   # safe-ignore System.cmd/3
   def cmd(executable, args, opts), do: System.cmd(executable, args, opts)
 end
