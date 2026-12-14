@@ -4,6 +4,7 @@ defmodule Safe.BinaryTest do
   import ExUnit.CaptureIO
 
   alias Safe.Binary
+  alias Safe.HttpClient.Httpc
 
   # ---------------------------------------------------------------------------
   # compute_checksum/1
@@ -353,6 +354,9 @@ defmodule Safe.BinaryTest do
     @describetag :integration
 
     setup do
+      # Route the per-process stub to the real client; async-safe, no global env change.
+      Stub.set(&Httpc.get/1)
+
       tmp = Path.join(System.tmp_dir!(), "safe_binary_test_#{:rand.uniform(999_999)}")
       File.mkdir_p!(tmp)
       on_exit(fn -> File.rm_rf!(tmp) end)
