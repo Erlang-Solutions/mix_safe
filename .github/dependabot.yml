@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Version updates only: Dependabot has no security updates for Hex.
+  - package-ecosystem: "mix"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      dev-deps:
+        dependency-type: "development"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
