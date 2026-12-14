@@ -160,7 +160,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # Pinned: builds.hex.pm has no OTP 25 builds for ubuntu-26.04
+        # (ubuntu-latest), so the OTP 25 job can't install there.
+        os: [ubuntu-24.04, macos-latest]
         elixir-version: [1.18.x, 1.17.x, 1.16.x, 1.15.x, 1.14.x]
         include:
           - elixir-version: 1.18.x
