@@ -61,6 +61,6 @@ defmodule MixSafe.MixProject do
   end
 
   defp dialyzer do
-    [plt_add_apps: [:mix], plt_local_path: "priv/plts"]
+    [plt_add_apps: [:mix], plt_local_path: "_build/plts"]
   end
 end
