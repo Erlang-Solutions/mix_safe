@@ -9,7 +9,7 @@ defmodule MixSafe.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       description: "SAFE security vulnerability scanner for Elixir/Mix projects",
-      source_url: "https://github.com/erlang-solutions/safe-mix-plugin",
+      source_url: "https://github.com/Erlang-Solutions/mix_safe",
       package: package(),
       deps: deps(),
       docs: docs(),
